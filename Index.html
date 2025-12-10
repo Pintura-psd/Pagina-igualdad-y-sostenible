@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Igualdad</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Hovers */
+        .navbar .nav-link:hover {
+            color: #ffffff !important;
+        }
+
+        .card {
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        /* Hover solo en las cards fuera del acordeón */
+        #quehacer .card:hover,
+        #cifras .card:hover,
+        #desafios .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.42);
+            transition: all 0.3s ease;
+        }
+
+        /* Opcional: transition por defecto para todas las cards */
+        .card {
+            transition: all 0.3s ease;
+        }
+
+
+        /* Banner detrás del acordeón */
+        .hero-section {
+            position: relative;
+            z-index: 0;
+            background-image: url('recursos/Siniora.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            padding: 60px 0;
+        }
+
+        /* Overlay morado */
+        .hero-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(109, 55, 138, 0.35);
+            z-index: -1;
+        }
+
+        /* ======== LÍNEAS DECORATIVAS SOLO PARA TÍTULOS PRINCIPALES ======== */
+        /* Aplicará solo si añades class="section-title" */
+
+        .section-title {
+            position: relative;
+            text-align: center;   /* ← CENTRADO */
+            padding-bottom: 15px;
+            margin-bottom: 40px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: #4a1680;
+            border-radius: 2px;
+        }
+
+        /* ======== EVITAR LÍNEAS EN EL ACORDEÓN ======== */
+        .accordion-header h2::after,
+        .accordion-header::after {
+            content: none !important;
+        }
+
+        /* ======== CENTRAR TODOS LOS TÍTULOS, INCLUIDO LOS DE LAS CARDS ======== */
+        h1, h2, h5 {
+            text-align: center !important;
+        }
+
+        /* ======== ESPACIO PARA ICONOS EN LAS CARDS ======== */
+        .card-title {
+            position: relative;
+            margin-bottom: 20px;
+            padding-top: 40px; /* espacio para icono */
+        }
+
+        .card-title::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 35px;
+            height: 35px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        /* ======== ESTADÍSTICAS: NÚMEROS GRANDES Y MORADOS ======== */
+        .stat-number {
+            font-size: 64px;             /* ← MUY GRANDE */
+            font-weight: 800;
+            color: #4a1680;              /* ← mismo morado del navbar */
+            line-height: 1;
+        }
+
+        /* Texto debajo del número */
+        .stat-text {
+            font-size: 20px;              /* ← más grande que antes */
+            color: #180927;               /* morado */
+            font-weight: 500;
+        }
+
+        /*Circulos */
+        .icon-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #4a1680; /* morado */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px; /* centrado y separación del texto */
+        }
+
+        .icon-circle i {
+            color: white;
+            font-size: 24px;           /* Tamaño del icono */
+        }
+
+
+
+        /* Footer */
+        footer {
+            background-color: #343a40;
+            color: white;
+            padding: 40px 0 20px;
+        }
+    </style>
+
+</head>
+<body>
+
+<!--Nav Bar-->
+<nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #4a1680;" >
+    <div class="container-fluid">
+        <img src="recursos/icono%20en%20blanco.webp" alt="Logo de igualdad" width="30" height="30" class="d-inline-block align-text-top me-2">
+        <a class="navbar-brand fw-bold" href="#">IGUALDAD</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" href="igualdad.html">Inicio</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="igualdad.html#quehacer">¿Qué hacer?</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="igualdad.html#cifras">Cifras</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="igualdad.html#progress">Avances y desafíos</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="hero-section text-center">
+    <div class="container">
+
+        <div class="row">
+
+            <div class="col-2"></div>
+
+            <div class="card col-8 p-4 mt-4 shadow rounded-3">
+
+                <h1 class="fw-bold fs-2 p-2 text-center">¿Qué queremos decir con igualdad?</h1>
+
+                <div class="accordion accordion-flush" id="accordionRachel">
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                Igualdad de derechos
+                            </button>
+                        </h2>
+                        <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionRachel">
+                            <div class="accordion-body">
+                                Que mujeres y hombres tengan los mismos derechos legales, políticos, laborales y educativos.
+                                Derecho al voto, a poder determinar por sí mismas que quieren estudiar, acceso a la misma educación...
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                Mejores resultados sociales y económicos
+                            </button>
+                        </h2>
+                        <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionRachel">
+                            <div class="accordion-body">
+                                Cuando ambos géneros participan por igual en educación, empleo y liderazgo, las sociedades son más productivas, innovadoras y estables.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                Relaciones personales más sanas
+                            </button>
+                        </h2>
+                        <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionRachel">
+                            <div class="accordion-body">
+                                La igualdad reduce estereotipos dañinos y fomenta el respeto mutuo, lo que mejora las dinámicas familiares, laborales y sociales.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col-2"></div>
+        </div>
+    </div>
+
+</section>
+<section class="container mb-5">
+    <div id="quehacer" class="container mt-5">
+        <h2 class="fw-bold text-center mb-4 section-title">¿Qué podemos hacer como individuos?</h2>
+
+        <div class="row g-4">
+
+            <!-- Tarjeta 1 -->
+            <div class="col-md-4">
+                <div class="card shadow rounded-3 h-100 text-center">
+                    <div class="card-body">
+                        <div class="icon-circle mb-3">
+                            <i class="fa-solid fa-mars-and-venus"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">Cuestionar estereotipos</h5>
+                        <p class="card-text">
+                            Ser conscientes de los prejuicios y evitar reproducir ideas como
+                            “esto es cosa de hombres” o “esto es cosa de mujeres”. El cambio empieza por cómo pensamos
+                            y cómo hablamos.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarjeta 2 -->
+            <div class="col-md-4">
+                <div class="card shadow rounded-3 h-100 text-center">
+                    <div class="card-body">
+                        <div class="icon-circle mb-3">
+                            <i class="fa-solid fa-hand-holding-hand"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">Promover el respeto y el trato igualitario</h5>
+                        <p class="card-text">
+                            Tratar a todas las personas con el mismo respeto y exigir un entorno justo: en casa,
+                            en clase, en el trabajo o en redes sociales. No normalizar comentarios o actitudes
+                            discriminatorias.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarjeta 3 -->
+            <div class="col-md-4">
+                <div class="card shadow rounded-3 h-100 text-center">
+                    <div class="card-body">
+                        <div class="icon-circle mb-3">
+                            <i class="fa-solid fa-book"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">Educarse y educar a otros</h5>
+                        <p class="card-text">
+                            Informarse sobre igualdad ayuda a detectar situaciones injustas y a actuar.
+                            Compartir esta información con amigos y familiares contribuye a crear un entorno más
+                            consciente y respetuoso.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<section class="container mb-5">
+    <div id="cifras" class="container mt-5">
+        <h2 class="fw-bold text-center mb-4 section-title">Algunas cifras sobre agresiones contra mujeres en España</h2>
+
+
+        <div class="row g-4">
+
+            <!-- Tarjeta 1 -->
+            <div class="col-md-4">
+                <div class="card shadow rounded-3 h-100">
+                    <div class="card-body">
+                        <div class="icon-circle mb-3">
+                            <i class="fa-solid fa-mars-and-venus-burst"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">Violencia física o sexual</h5>
+                        <p class="card-text">
+                            Según la última encuesta, unas <strong>2,7 millones de mujeres</strong> en España han sufrido violencia física o sexual por parte de su pareja o expareja.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarjeta 2 -->
+            <div class="col-md-4">
+                <div class="card shadow rounded-3 h-100">
+                    <div class="card-body">
+                        <div class="icon-circle mb-3">
+                            <i class="fa-solid fa-person-burst"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">Víctimas registradas con órdenes de protección (2024)</h5>
+                        <p class="card-text">
+                            En 2024 se registraron <strong>34.684 mujeres víctimas</strong> de violencia de género en casos que requirieron medidas cautelares u órdenes de protección.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarjeta 3 -->
+            <div class="col-md-4">
+                <div class="card shadow rounded-3 h-100">
+                <div class="card-body">
+                        <div class="icon-circle mb-3">
+                            <i class="fa-solid fa-person-breastfeeding"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">Denuncias y violencia machista (2024)</h5>
+                        <p class="card-text">
+                            En 2024, los órganos judiciales registraron ~<strong>199.094 denuncias</strong> por violencia de género, y se reportaron ~<strong>183.908 mujeres víctimas</strong>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="container mb-5">
+        <div class="row mt-5">
+            <div class="col-12">
+                <h2 class="text-center mb-4 section-title"><strong>Estadísticas</strong></h2>
+            </div>
+            <div class="col-md-4 col-6 text-center mb-4">
+                <div class="stat-number">48</div>
+                <p class="stat-text">Una mujer muere por semana.</p>
+            </div>
+            <div class="col-md-4 col-6 text-center mb-4">
+                <div class="stat-number">77%</div>
+                <p class="stat-text">Tres de cada cuatro mujeres han sufrido acoso callejero.</p>
+            </div>
+            <div class="col-md-4 col-6 text-center mb-4">
+                <div class="stat-number">15,7%</div>
+                <p class="stat-text">La diferencia salarial entre hombres y mujeres.</p>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<section id="progress" class="progress-section" style="background-color: rgba(138,57,127,0.2)">
+    <div class="container border border-3 p-4 rounded" style="border-color: #4a1680;">
+        <h2 class="text-center section-title">Progreso y Desafíos</h2>
+        <div class="row">
+            <div class="col-lg-6 mb-4">
+                <div class="bg-white p-4 rounded shadow-sm h-100">
+                    <h4 class="text-success mb-3"><i class="fas fa-check-circle me-2"></i>Logros Recientes</h4>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i>El número de países con leyes de igualdad salarial ha aumentado significativamente en la última década</li>
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Más mujeres ocupan cargos políticos y de liderazgo en gobiernos y empresas</li>
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Se ha reducido la brecha educativa de género en muchos países, con más niñas completando la educación secundaria</li>
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i>La concienciación sobre violencia de género ha aumentado, generando más denuncias y políticas de protección</li>
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Programas de apoyo a víctimas y prevención han crecido, mejorando la asistencia a mujeres en riesgo</li>
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Más empresas implementan políticas de igualdad y conciliación laboral</li>
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Se han promulgado leyes que penalizan la discriminación de género y promueven la paridad en varios sectores</li>
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i>La representación de mujeres en ciencia, tecnología, ingeniería y matemáticas (STEM) ha aumentado</li>
+
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-lg-6 mb-4">
+                <div class="bg-white p-4 rounded shadow-sm h-100">
+                    <h4 class="text-warning mb-3"><i class="fas fa-exclamation-triangle me-2"></i>Desafíos Actuales</h4>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="fas fa-times text-warning me-2"></i>Las mujeres siguen ganando, en promedio, un 15% menos que los hombres por trabajos equivalentes</li>
+                        <li class="mb-2"><i class="fas fa-times text-warning me-2"></i>Más de tres de cada cuatro mujeres han sufrido acoso callejero en algún momento de su vida</li>
+                        <li class="mb-2"><i class="fas fa-times text-warning me-2"></i>La participación femenina en puestos de liderazgo y toma de decisiones aún es muy baja en muchas organizaciones</li>
+                        <li class="mb-2"><i class="fas fa-times text-warning me-2"></i>La violencia de género sigue siendo una de las principales causas de muerte entre mujeres jóvenes en España</li>
+
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section id="mentoring" class="container my-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto text-center">
+            <h2 class="section-title">Comunidades y Mentoring</h2>
+            <p class="lead mb-2 fw-bold">Como programador de FP puedes contribuir al cambio.</p>
+            <p class="lead mb-5">Diseña y mantiene plataformas que conecten a mentores y aprendices para fomentar la igualdad en áreas técnicas, asegurando que más mujeres tengan acceso a oportunidades de formación y empleo:</p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="text-center p-3">
+                <i class="fas fa-handshake fa-3x mb-3" style="color: #E91E63;"></i>
+                <h5>Mentores Expertos</h5>
+                <p>Conecta a profesionales con experiencia en programación, FP u otras áreas técnicas con mujeres que buscan crecer profesionalmente. Tu rol es ofrecer la infraestructura, no la mentoría directa.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="text-center p-3">
+                <i class="fas fa-network-wired fa-3x mb-3" style="color: #E91E63;"></i>
+                <h5>Redes de Oportunidades</h5>
+                <p>Crea espacios digitales donde las mujeres puedan descubrir cursos, talleres, becas o empleo en sectores con baja representación femenina. Facilita la conexión entre talento y oportunidades.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="text-center p-3">
+                <i class="fas fa-lightbulb fa-3x mb-3" style="color: #E91E63;"></i>
+                <h5>Plataforma Tecnológica</h5>
+                <p>Diseña y mantiene la infraestructura tecnológica de estas comunidades: sitios web, aplicaciones y herramientas que aseguren un entorno seguro, accesible e inclusivo para todos los participantes.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+
+<footer class="bg-dark text-light mt-5 pt-5 pb-3">
+    <div class="container">
+        <div class="row">
+
+            <!-- Sección ODS -->
+            <div class="col-md-4 mb-4">
+                <h5 class="fw-bold">ODS 5: Igualdad de género</h5>
+                <p>La igualdad de género no solo es un derecho humano fundamental, sino que es uno de los fundamentos esenciales para construir un mundo pacífico, próspero y sostenible. Se han conseguido algunos avances durante las últimas décadas, pero el mundo está lejos de alcanzar la igualdad de género para 2030.</p>
+            </div>
+
+            <!-- Enlaces Rápidos -->
+            <div class="col-md-4 mb-4">
+                <h5 class="fw-bold">Enlaces Rápidos</h5>
+                <ul class="list-unstyled">
+                    <li><a href="https://www.un.org/sustainabledevelopment/es/gender-equality/" class="text-light text-decoration-none">Resumen ODS 5 de la ONU</a></li>
+                    <li><a href="https://www.un.org/es/global-issues/gender-equality" class="text-light text-decoration-none">Temas Globales de la ONU - Igualdad de genero</a></li>
+                </ul>
+            </div>
+
+            <!-- Días Mundiales -->
+            <div class="col-md-4 mb-4">
+                <h5 class="fw-bold">Días Mundiales por la igualdad de género.</h5>
+                <ul class="list-unstyled">
+                    <li>Día Internacional de la Mujer – 8 de marzo</li>
+                    <li>Día Internacional de la Niña – 11 de octubre</li>
+                    <li>Día Internacional para la Eliminación de la Violencia contra la Mujer – 25 de noviembre</li>
+                    <li>Día Internacional de la Igualdad Salarial – 18 de septiembre</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="text-center mt-3">
+            <p class="mb-0 small">
+                Esta página es con fines educativos basada en el contenido de los Objetivos de Desarrollo Sostenible de la ONU.
+            </p>
+            <p class="mb-0 small">
+                © 2023 Objetivos de Desarrollo Sostenible de la ONU. Todos los derechos reservados.
+            </p>
+        </div>
+    </div>
+</footer>
+</html>
